@@ -1,0 +1,78 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "default-debug",
+      "displayName": "Default Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/default-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "TQKV_BUILD_TESTS": "ON",
+        "TQKV_BUILD_DEMO": "ON",
+        "TQKV_ENABLE_WARNINGS": "ON",
+        "TQKV_STRICT_WARNINGS": "OFF"
+      }
+    },
+    {
+      "name": "default-release",
+      "displayName": "Default Release",
+      "inherits": "default-debug",
+      "binaryDir": "${sourceDir}/build/default-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "linux-asan",
+      "displayName": "Linux ASan/UBSan Debug",
+      "inherits": "default-debug",
+      "binaryDir": "${sourceDir}/build/linux-asan",
+      "cacheVariables": {
+        "TQKV_ENABLE_SANITIZERS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-default-debug",
+      "configurePreset": "default-debug"
+    },
+    {
+      "name": "build-default-release",
+      "configurePreset": "default-release"
+    },
+    {
+      "name": "build-linux-asan",
+      "configurePreset": "linux-asan"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-default-debug",
+      "configurePreset": "default-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "test-default-release",
+      "configurePreset": "default-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "test-linux-asan",
+      "configurePreset": "linux-asan",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
