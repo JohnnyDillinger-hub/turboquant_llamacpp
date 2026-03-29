@@ -5,7 +5,7 @@ This is a **standalone CMake scaffold** for experimenting with a TurboQuant-styl
 It is intentionally small and cross-platform:
 
 - C++17
-- CMake 3.23+
+- CMake 3.20+
 - builds on **Windows** and **Linux**
 - works well from **CLion**
 - no external dependencies
